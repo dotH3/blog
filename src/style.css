@@ -46,18 +46,23 @@ body:not(.comments-open) .comments-gutter { visibility: hidden; }
 #comment-list { overflow-y: auto; }
 
 /* Desktop: el <main> ocupa la mitad central (md:w-1/2), así que el chat vive
-   fijo y siempre visible en el cuarto derecho de la pantalla. Sin modal: se
-   ocultan el botón flotante, la x y el fondo oscuro. Desde 1024px para que la
-   columna no quede demasiado angosta. */
+   fijo y siempre visible en el cuarto derecho de la pantalla, como tarjeta
+   centrada en esa columna (mismo aire de 1rem a cada lado y arriba/abajo).
+   Sin modal: se ocultan el botón flotante, la x y el fondo oscuro. Desde
+   1024px para que la columna no quede demasiado angosta. */
 @media (min-width: 1024px) {
   .comments-gutter,
   body:not(.comments-open) .comments-gutter {
-    top: 0;
+    top: 1rem;
+    bottom: 1rem;
+    right: 1rem;
     left: auto;
-    width: 25vw;
+    width: calc(25vw - 2rem);
     max-height: none;
-    border-top: 0;
-    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    /* Mismo look que la tarjeta de la biblioteca: borde y sombra dura. */
+    border: 2px solid #1f2937;
+    border-radius: 0.25rem;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
     transform: none;
     transition: none;
     visibility: visible;
