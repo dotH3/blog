@@ -25,9 +25,10 @@ a.visited {
   text-decoration-color: #ff0000;
 }
 
-/* Comentarios con forma de chat de stream, siempre como modal que sale de
-   abajo con el botón flotante (mismo comportamiento en mobile y desktop).
-   Oculto por defecto; .comments-open en el <body> lo muestra. */
+/* Comentarios con forma de chat de stream. En mobile es un modal que sale de
+   abajo con el botón flotante (oculto por defecto; .comments-open en el
+   <body> lo muestra). En desktop queda fijo en el margen derecho (ver el
+   @media de abajo). */
 .comments-gutter {
   position: fixed;
   z-index: 40;
@@ -43,6 +44,27 @@ a.visited {
 body.comments-open .comments-gutter { transform: none; }
 body:not(.comments-open) .comments-gutter { visibility: hidden; }
 #comment-list { overflow-y: auto; }
+
+/* Desktop: el <main> ocupa la mitad central (md:w-1/2), así que el chat vive
+   fijo y siempre visible en el cuarto derecho de la pantalla. Sin modal: se
+   ocultan el botón flotante, la x y el fondo oscuro. Desde 1024px para que la
+   columna no quede demasiado angosta. */
+@media (min-width: 1024px) {
+  .comments-gutter,
+  body:not(.comments-open) .comments-gutter {
+    top: 0;
+    left: auto;
+    width: 25vw;
+    max-height: none;
+    border-top: 0;
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    transform: none;
+    transition: none;
+    visibility: visible;
+  }
+  .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; }
+  #comments-open, #comments-close, #comments-backdrop { display: none; }
+}
 
 /* Cada mensaje: "nombre: texto" en una sola tirada, como un chat. */
 .chat-line { overflow-wrap: break-word; }
