@@ -69,6 +69,9 @@ body:not(.comments-open) .comments-gutter { visibility: hidden; }
   }
   .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; }
   #comments-open, #comments-close, #comments-backdrop { display: none; }
+  /* El chat tapa el cuarto derecho: los posts se centran en los 3/4 que
+     quedan libres a la izquierda (mismo aire a cada lado). */
+  .posts-col { margin-right: 25vw; }
 }
 
 /* Cada mensaje: "nombre: texto" en una sola tirada, como un chat. */
