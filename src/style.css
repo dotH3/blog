@@ -48,7 +48,10 @@ a.visited {
     border-radius: 0.25rem;
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
   }
-  .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  /* column-reverse ancla el scroll abajo (en el último comentario); el margen
+     auto deja los comentarios arriba cuando son pocos y no hay scroll. */
+  .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; flex-direction: column-reverse; }
+  .comments-gutter #comment-list > * { margin-bottom: auto; }
   /* El chat tapa el cuarto derecho: los posts se centran en los 3/4 que
      quedan libres a la izquierda (mismo aire a cada lado). */
   .posts-col { margin-right: 25vw; padding-bottom: 1rem; }

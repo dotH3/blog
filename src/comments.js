@@ -44,6 +44,12 @@ function renderComments(listEl, comments, layout) {
     return
   }
 
+  // Las líneas van en un wrapper porque la lista es column-reverse (style.css):
+  // así el scroll nace abajo y sigue abajo aunque la fuente o Tailwind carguen
+  // después y cambien el alto.
+  const lines = document.createElement("div")
+  lines.className = "flex flex-col gap-1"
+
   for (const c of ordered) {
     const line = document.createElement("p")
     line.className = "chat-line whitespace-pre-wrap"
@@ -56,10 +62,11 @@ function renderComments(listEl, comments, layout) {
 
     line.appendChild(author)
     line.appendChild(document.createTextNode(" " + c.message))
-    listEl.appendChild(line)
+    lines.appendChild(line)
   }
 
-  listEl.scrollTop = listEl.scrollHeight
+  listEl.appendChild(lines)
+  listEl.scrollTop = 0 // el fondo, por el column-reverse
 }
 
 function renderEntry(c) {
@@ -111,9 +118,8 @@ export function mountComments(root, { layout = "chat" } = {}) {
   // re-render lo sacaría de donde está mirando).
   setInterval(() => {
     if (document.hidden) return
-    const distanciaAlUltimo = layout === "page"
-      ? window.scrollY
-      : listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight
+    // En el chat scrollTop es 0 abajo de todo y negativo hacia arriba.
+    const distanciaAlUltimo = layout === "page" ? window.scrollY : Math.abs(listEl.scrollTop)
     if (distanciaAlUltimo > 40) return
     loadComments()
   }, 30000)
