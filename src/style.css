@@ -256,11 +256,11 @@ body:not(.comments-open) .comments-gutter { visibility: hidden; }
   margin: 0;
   padding: 1.5rem;
   border: 0;
+  outline: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
   text-align: center;
   color: #000000;
   background-color: #ffffff;
@@ -268,15 +268,5 @@ body:not(.comments-open) .comments-gutter { visibility: hidden; }
   background-size: 20px 20px;
 }
 #chrome-notice p { margin: 0; max-width: 36rem; font-size: 2rem; line-height: 1.2; }
-#chrome-notice button {
-  font: inherit;
-  font-size: 1.125rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid #000000;
-  border-radius: 0.25rem;
-  background-color: #ffffff;
-  cursor: pointer;
-}
-#chrome-notice button:hover { text-decoration: underline; }
 /* Sin scroll de la página de atrás mientras el cartel está abierto. */
 html:has(#chrome-notice[open]) { overflow: hidden; }

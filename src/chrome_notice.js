@@ -1,10 +1,8 @@
-// Cartel a pantalla completa para quien entra con un navegador que no es
-// Chrome. Script clásico y al principio del <body>: así tapa la página antes
-// del primer paint. Los estilos viven en style.css (no en Tailwind) para no
-// depender de que cargue el CDN.
+// Cartel a pantalla completa, sin forma de cerrarlo, para quien entra con un
+// navegador que no es Chrome. Script clásico y al principio del <body>: así
+// tapa la página antes del primer paint. Los estilos viven en style.css (no en
+// Tailwind) para no depender de que cargue el CDN.
 (() => {
-  const STORAGE_KEY = "chromeNoticeDismissed"
-
   // Edge, Opera, Samsung, Brave y los navegadores embebidos (Instagram, etc.)
   // también dicen "Chrome" en el user agent, por eso se miran primero los
   // brands y, si no existen (iOS, http), se descartan a mano.
@@ -16,22 +14,18 @@
     return /Chrome\//.test(ua) && !/Edg|OPR\/|SamsungBrowser|YaBrowser|Vivaldi|; wv\)/.test(ua)
   }
 
-  if (isChrome() || localStorage.getItem(STORAGE_KEY)) return
+  if (isChrome()) return
 
   const notice = document.createElement("dialog")
   notice.id = "chrome-notice"
   notice.className = "coral-pixels-regular"
   notice.setAttribute("aria-labelledby", "chrome-notice-text")
-  notice.innerHTML = `
-    <p id="chrome-notice-text">este blog está pensado para ser abierto en chrome</p>
-    <button type="button">entrar igual</button>`
+  notice.innerHTML = `<p id="chrome-notice-text">este blog está pensado para ser abierto en chrome</p>`
 
-  const dismiss = () => {
-    notice.remove()
-    localStorage.setItem(STORAGE_KEY, "1")
-  }
-  notice.querySelector("button").addEventListener("click", dismiss)
-  notice.addEventListener("close", dismiss) // Escape
+  // Escape (o "atrás" en Android) no lo cierra. Algunos navegadores ignoran el
+  // preventDefault la segunda vez, así que si se cierra se vuelve a abrir.
+  notice.addEventListener("cancel", (e) => e.preventDefault())
+  notice.addEventListener("close", () => notice.showModal())
 
   document.body.appendChild(notice)
   // Navegadores viejos sin <dialog>: se muestra igual, solo por CSS.
