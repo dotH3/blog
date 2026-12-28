@@ -1,0 +1,40 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>comentarios</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Coral+Pixels&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+<script src="./src/chrome_notice.js"></script>
+
+<!-- Libro de visitas a página completa: en mobile reemplaza al chat fijo que
+     index.html muestra en desktop. Los ids son los que espera comments.js. -->
+<div class="flex justify-center">
+    <main id="comments" class="p-4 w-full md:w-1/2 coral-pixels-regular">
+        <div class="flex items-baseline gap-4 mb-6">
+            <h1 class="text-3xl">comentarios</h1>
+            <a href="./index.html" class="text-lg hover:underline">volver al blog</a>
+        </div>
+        <form id="comment-form" class="flex flex-col gap-2 mb-6" autocomplete="off">
+            <input id="c-username" type="text" placeholder="tu nombre" maxlength="32" required
+                class="border border-black rounded px-2 py-1 bg-white text-base" />
+            <textarea id="c-message" placeholder="dejá algo..." maxlength="250" required rows="3"
+                class="border border-black rounded px-2 py-1 bg-white resize-none text-base"></textarea>
+            <div class="flex items-center gap-2">
+                <button type="submit" class="border border-black rounded px-3 py-1 bg-white hover:underline disabled:opacity-50">enviar</button>
+                <span id="comment-status" class="text-sm text-gray-500"></span>
+            </div>
+        </form>
+        <div id="comment-list" class="text-lg"></div>
+    </main>
+</div>
+
+<script type="module">
+  import { mountComments } from './src/comments.js'
+  mountComments(document.getElementById('comments'), { layout: 'page' })
+</script>

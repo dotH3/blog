@@ -25,54 +25,40 @@ a.visited {
   text-decoration-color: #ff0000;
 }
 
-/* Comentarios con forma de chat de stream. En mobile es un modal que sale de
-   abajo con el botón flotante (oculto por defecto; .comments-open en el
-   <body> lo muestra). En desktop queda fijo en el margen derecho (ver el
-   @media de abajo). */
-.comments-gutter {
-  position: fixed;
-  z-index: 40;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-height: 80vh;
-  background-color: #ffffff;
-  border-top: 1px solid rgba(0, 0, 0, 0.2);
-  transform: translateY(100%);
-  transition: transform 0.2s ease-out;
-}
-body.comments-open .comments-gutter { transform: none; }
-body:not(.comments-open) .comments-gutter { visibility: hidden; }
-#comment-list { overflow-y: auto; }
-
-/* Desktop: el <main> ocupa la mitad central (md:w-1/2), así que el chat vive
-   fijo y siempre visible en el cuarto derecho de la pantalla, como tarjeta
-   centrada en esa columna (mismo aire de 1rem a cada lado y arriba/abajo).
-   Sin modal: se ocultan el botón flotante, la x y el fondo oscuro. Desde
-   1024px para que la columna no quede demasiado angosta. */
+/* Comentarios. En desktop (index.html) son un chat fijo y siempre visible: el
+   <main> ocupa la mitad central (md:w-1/2) y el chat vive en el cuarto derecho,
+   como tarjeta centrada en esa columna (mismo aire de 1rem a cada lado y
+   arriba/abajo). Desde 1024px para que la columna no quede demasiado angosta;
+   por debajo se oculta y el header linkea a comentarios.html. */
+.comments-gutter { display: none; }
 @media (min-width: 1024px) {
-  .comments-gutter,
-  body:not(.comments-open) .comments-gutter {
+  .nav-comentarios { display: none; }
+  .comments-gutter {
+    display: flex;
+    position: fixed;
     top: 1rem;
     bottom: 1rem;
     right: 1rem;
-    left: auto;
     width: calc(25vw - 2rem);
-    max-height: none;
+    background-color: #ffffff;
     /* Mismo look que la tarjeta de la biblioteca: borde y sombra dura. */
     border: 2px solid #1f2937;
     border-radius: 0.25rem;
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.15);
-    transform: none;
-    transition: none;
-    visibility: visible;
   }
-  .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; }
-  #comments-open, #comments-close, #comments-backdrop { display: none; }
+  .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   /* El chat tapa el cuarto derecho: los posts se centran en los 3/4 que
      quedan libres a la izquierda (mismo aire a cada lado). */
   .posts-col { margin-right: 25vw; }
 }
+
+/* comentarios.html: cada comentario es una entrada con nombre y fecha arriba.
+   La fecha se atenúa con opacity porque Coral Pixels es una fuente a color y
+   no respeta `color`. */
+.comment-entry { padding: 0.75rem 0; border-top: 1px dashed #9ca3af; }
+.comment-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.comment-entry-user { min-width: 0; overflow-wrap: anywhere; text-transform: uppercase; }
+.comment-entry-date { flex: none; font-size: 0.875rem; opacity: 0.55; }
 
 /* Cada mensaje: "nombre: texto" en una sola tirada, como un chat. */
 .chat-line { overflow-wrap: break-word; }

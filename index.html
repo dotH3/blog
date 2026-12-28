@@ -18,20 +18,17 @@
         <div class="flex items-baseline gap-4 mb-6">
             <h1 class="text-3xl">blog</h1>
             <a href="./biblioteca.html" class="text-lg hover:underline">biblioteca</a>
+            <a href="./comentarios.html" class="nav-comentarios text-lg hover:underline">comentarios</a>
         </div>
         <div id="container" class="flex flex-col gap-10"></div>
     </main>
 
     <!-- Comentarios globales (libro de visitas) con forma de chat de stream:
-         en desktop quedan fijos en el margen derecho (los más nuevos abajo) y
-         en mobile se abren como modal desde el botón flotante de acá abajo.
+         solo en desktop, fijos en el margen derecho (los más nuevos abajo). En
+         mobile viven en su propia página, comentarios.html (link de arriba).
          Ver .comments-gutter en style.css; comments.js cablea la lógica. -->
     <section id="comments" class="comments-gutter p-4 flex flex-col gap-2 coral-pixels-regular">
-        <div class="flex items-baseline justify-between shrink-0">
-            <h2 class="text-xl">comentarios</h2>
-            <button id="comments-close" type="button" aria-label="cerrar comentarios"
-                class="border border-black rounded px-2 leading-none py-1">x</button>
-        </div>
+        <h2 class="text-xl shrink-0">comentarios</h2>
         <div id="comment-list" class="flex flex-col gap-1 text-base"></div>
         <form id="comment-form" class="flex flex-col gap-1 shrink-0" autocomplete="off">
             <input id="c-username" type="text" placeholder="tu nombre" maxlength="32" required
@@ -45,14 +42,6 @@
         </form>
     </section>
 </div>
-
-<!-- Solo mobile: botón flotante que abre el modal de comentarios. En desktop
-     no hace falta porque el chat ya está fijo en el margen derecho. -->
-<button id="comments-open" type="button"
-    class="fixed bottom-4 right-4 z-40 border-2 border-black rounded-full bg-white px-4 py-2 text-lg coral-pixels-regular shadow-md">
-    comentarios
-</button>
-<div id="comments-backdrop" class="fixed inset-0 z-30 bg-black/50 hidden"></div>
 
 <!-- Modal de key: decrypt_music.js espera estos selectores (#key-modal, .sp-unlock, .sp-key, etc.) -->
 <dialog id="key-modal" class="p-4 border-2 border-black rounded coral-pixels-regular backdrop:bg-black/50">
@@ -99,25 +88,16 @@
       container.appendChild(article)
     });
 
-  mountComments(document.getElementById('comments'))
-
-  // Modal de comentarios en mobile (en desktop el botón está oculto por CSS).
-  const backdrop = document.getElementById('comments-backdrop')
-  const setCommentsOpen = (open) => {
-    document.body.classList.toggle('comments-open', open)
-    backdrop.classList.toggle('hidden', !open)
+  // Mismo corte que el @media de .comments-gutter: en mobile el chat no se ve,
+  // así que ni se monta (evita pedir los comentarios para nada).
+  const desktop = window.matchMedia('(min-width: 1024px)')
+  const mountIfDesktop = () => {
+    if (!desktop.matches) return
+    desktop.removeEventListener('change', mountIfDesktop)
+    mountComments(document.getElementById('comments'))
   }
-  document.getElementById('comments-open').addEventListener('click', () => {
-    setCommentsOpen(true)
-    // Recién visible: pegar el chat abajo, como al abrir cualquier chat.
-    const list = document.getElementById('comment-list')
-    list.scrollTop = list.scrollHeight
-  })
-  document.getElementById('comments-close').addEventListener('click', () => setCommentsOpen(false))
-  backdrop.addEventListener('click', () => setCommentsOpen(false))
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setCommentsOpen(false)
-  })
+  desktop.addEventListener('change', mountIfDesktop)
+  mountIfDesktop()
 
   // restaurar scroll al volver
   const savedScroll = sessionStorage.getItem('indexScroll')

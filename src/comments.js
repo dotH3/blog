@@ -20,9 +20,11 @@ function formatDate(raw) {
 
 // Render seguro: SIEMPRE con textContent (nunca innerHTML) porque el contenido
 // viene de gente desconocida -> evita XSS almacenado.
-// Cada comentario es una línea de chat ("nombre: mensaje"), del más viejo al
-// más nuevo, para que el último quede abajo como en un chat de stream.
-function renderComments(listEl, comments) {
+// - layout "chat": una línea por comentario ("nombre: mensaje"), del más viejo
+//   al más nuevo, para que el último quede abajo como en un chat de stream.
+// - layout "page": una entrada por comentario con la fecha a la vista, del más
+//   nuevo al más viejo.
+function renderComments(listEl, comments, layout) {
   listEl.textContent = ""
 
   if (!comments.length) {
@@ -36,6 +38,11 @@ function renderComments(listEl, comments) {
   const ordered = [...comments].sort(
     (a, b) => String(a.created_at).localeCompare(String(b.created_at))
   )
+
+  if (layout === "page") {
+    listEl.append(...ordered.reverse().map(renderEntry))
+    return
+  }
 
   for (const c of ordered) {
     const line = document.createElement("p")
@@ -55,8 +62,30 @@ function renderComments(listEl, comments) {
   listEl.scrollTop = listEl.scrollHeight
 }
 
-// Conecta el <section id="comments"> ya presente en el HTML.
-export function mountComments(root) {
+function renderEntry(c) {
+  const entry = document.createElement("article")
+  entry.className = "comment-entry"
+
+  const head = document.createElement("div")
+  head.className = "comment-entry-head"
+  const author = document.createElement("span")
+  author.className = "comment-entry-user"
+  author.textContent = c.username
+  const date = document.createElement("time")
+  date.className = "comment-entry-date"
+  date.textContent = formatDate(c.created_at)
+  head.append(author, date)
+
+  const message = document.createElement("p")
+  message.className = "whitespace-pre-wrap"
+  message.textContent = c.message
+
+  entry.append(head, message)
+  return entry
+}
+
+// Conecta el #comments ya presente en el HTML (index.html o comentarios.html).
+export function mountComments(root, { layout = "chat" } = {}) {
   if (!root) return
 
   const listEl = root.querySelector("#comment-list")
@@ -71,19 +100,21 @@ export function mountComments(root) {
       const res = await fetch(API_URL)
       if (!res.ok) throw new Error("status " + res.status)
       const data = await res.json()
-      renderComments(listEl, data.comments || [])
+      renderComments(listEl, data.comments || [], layout)
     } catch (err) {
       statusEl.textContent = "no se pudieron cargar los comentarios"
     }
   }
 
   // Refresco periódico para que el chat se sienta vivo. Se saltea si la pestaña
-  // no está a la vista o si el visitante scrolleó hacia arriba a leer (el
-  // re-render pega el scroll abajo y lo sacaría de donde está mirando).
+  // no está a la vista o si el visitante scrolleó a leer comentarios viejos (el
+  // re-render lo sacaría de donde está mirando).
   setInterval(() => {
     if (document.hidden) return
-    const distanciaAlFondo = listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight
-    if (distanciaAlFondo > 40) return
+    const distanciaAlUltimo = layout === "page"
+      ? window.scrollY
+      : listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight
+    if (distanciaAlUltimo > 40) return
     loadComments()
   }, 30000)
 
