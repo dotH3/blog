@@ -28,7 +28,9 @@
 <script type="module">
   import { renderBiblioteca } from './src/render_biblioteca.js'
 
-  const jsonFile = await fetch('./src/biblioteca.json')
+  // no-cache: GitHub Pages deja cachear 10 minutos; así se pregunta siempre si
+  // hay una versión nueva (si no cambió, responde 304 sin bajarla de vuelta).
+  const jsonFile = await fetch('./src/biblioteca.json', { cache: 'no-cache' })
   const books = await jsonFile.json()
 
   const container = document.getElementById('shelf-container')

@@ -68,7 +68,9 @@
   import { mountComments } from './src/comments.js'
   window.loadSongMetadata = loadSongMetadata
 
-  const jsonFile = await fetch('./src/posts.json')
+  // no-cache: GitHub Pages deja cachear 10 minutos; así se pregunta siempre si
+  // hay una versión nueva (si no cambió, responde 304 sin bajarla de vuelta).
+  const jsonFile = await fetch('./src/posts.json', { cache: 'no-cache' })
   const posts = await jsonFile.json()
 
   const container = document.getElementById('container')
