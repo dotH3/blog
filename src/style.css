@@ -242,3 +242,41 @@ body:not(.comments-open) .comments-gutter { visibility: hidden; }
   overflow-wrap: anywhere;
   box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.25);
 }
+
+/* Cartel "abrilo en chrome" (chrome_notice.js): tapa toda la pantalla. */
+#chrome-notice[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+  color: #000000;
+  background-color: #ffffff;
+  background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+#chrome-notice p { margin: 0; max-width: 36rem; font-size: 2rem; line-height: 1.2; }
+#chrome-notice button {
+  font: inherit;
+  font-size: 1.125rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #000000;
+  border-radius: 0.25rem;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+#chrome-notice button:hover { text-decoration: underline; }
+/* Sin scroll de la página de atrás mientras el cartel está abierto. */
+html:has(#chrome-notice[open]) { overflow: hidden; }
