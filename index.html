@@ -17,15 +17,15 @@
     <main class="posts-col p-4 w-full md:w-1/2 coral-pixels-regular">
         <div class="flex items-baseline gap-4 mb-6">
             <h1 class="text-3xl">blog</h1>
-            <a href="./biblioteca.html" class="text-lg hover:underline">biblioteca</a>
-            <a href="./comentarios.html" class="nav-comentarios text-lg hover:underline">comentarios</a>
+            <a href="./biblioteca.html"
+                class="border-2 border-black rounded-full bg-white px-3 py-1 text-lg shadow-md hover:underline">biblioteca</a>
         </div>
         <div id="container" class="flex flex-col gap-10"></div>
     </main>
 
     <!-- Comentarios globales (libro de visitas) con forma de chat de stream:
          solo en desktop, fijos en el margen derecho (los más nuevos abajo). En
-         mobile viven en su propia página, comentarios.html (link de arriba).
+         mobile viven en su propia página, comentarios.html (botón flotante).
          Ver .comments-gutter en style.css; comments.js cablea la lógica. -->
     <section id="comments" class="comments-gutter p-4 flex flex-col gap-2 coral-pixels-regular">
         <h2 class="text-xl shrink-0">comentarios</h2>
@@ -42,6 +42,13 @@
         </form>
     </section>
 </div>
+
+<!-- Solo mobile: botón flotante a la página de comentarios (en desktop se oculta
+     porque el chat ya está fijo en el margen derecho). -->
+<a id="comments-open" href="./comentarios.html"
+    class="fixed bottom-4 right-4 z-40 border-2 border-black rounded-full bg-white px-4 py-2 text-lg coral-pixels-regular shadow-md">
+    comentarios
+</a>
 
 <!-- Modal de key: decrypt_music.js espera estos selectores (#key-modal, .sp-unlock, .sp-key, etc.) -->
 <dialog id="key-modal" class="p-4 border-2 border-black rounded coral-pixels-regular backdrop:bg-black/50">

@@ -29,10 +29,12 @@ a.visited {
    <main> ocupa la mitad central (md:w-1/2) y el chat vive en el cuarto derecho,
    como tarjeta centrada en esa columna (mismo aire de 1rem a cada lado y
    arriba/abajo). Desde 1024px para que la columna no quede demasiado angosta;
-   por debajo se oculta y el header linkea a comentarios.html. */
+   por debajo se oculta y un botón flotante lleva a comentarios.html. */
 .comments-gutter { display: none; }
+/* Aire al final para que el botón flotante no tape el último post. */
+.posts-col { padding-bottom: 5rem; }
 @media (min-width: 1024px) {
-  .nav-comentarios { display: none; }
+  #comments-open { display: none; }
   .comments-gutter {
     display: flex;
     position: fixed;
@@ -49,7 +51,7 @@ a.visited {
   .comments-gutter #comment-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
   /* El chat tapa el cuarto derecho: los posts se centran en los 3/4 que
      quedan libres a la izquierda (mismo aire a cada lado). */
-  .posts-col { margin-right: 25vw; }
+  .posts-col { margin-right: 25vw; padding-bottom: 1rem; }
 }
 
 /* comentarios.html: cada comentario es una entrada con nombre y fecha arriba.
